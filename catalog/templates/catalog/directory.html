@@ -1,0 +1,11 @@
+{% extends 'catalog/base.html' %}
+{% block title %}{{ title }} · Фильмотека{% endblock %}
+{% block content %}
+<div class="heading"><h1>{{ title }}</h1><a class="button" href="{% url add_url %}">Добавить</a></div>
+<div class="table-wrap"><table>
+<thead><tr><th>ФИО</th><th>{% if directory == 'clients' %}Электронная почта{% else %}Табельный номер{% endif %}</th></tr></thead>
+<tbody>{% for entry in object_list %}<tr><td>{{ entry.name }}</td><td>{% if directory == 'clients' %}{{ entry.email }}{% else %}{{ entry.employee_number }}{% endif %}</td></tr>
+{% empty %}<tr><td colspan="2">Записей пока нет.</td></tr>{% endfor %}</tbody>
+</table></div>
+{% include 'catalog/pages.html' %}
+{% endblock %}

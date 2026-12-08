@@ -1,0 +1,13 @@
+{% extends 'catalog/base.html' %}
+{% block title %}{{ object.title }} · Фильмотека{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'films' %}">← Каталог</a>
+<article class="detail">
+  <img src="{% url 'poster' object.slug %}" alt="Постер фильма «{{ object.title }}»">
+  <div><p class="muted">{{ object.year }} · {{ object.genre }}</p><h1>{{ object.title }}</h1>
+    {% include 'catalog/status.html' with film=object %}
+    {{ object.description|linebreaks }}
+    {% if not object.on_loan and user.is_authenticated %}<a class="button" href="{% url 'loan_add' %}?film={{ object.slug|urlencode }}">Оформить выдачу</a>{% endif %}
+  </div>
+</article>
+{% endblock %}

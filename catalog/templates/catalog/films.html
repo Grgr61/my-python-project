@@ -1,0 +1,18 @@
+{% extends 'catalog/base.html' %}
+{% block title %}Каталог фильмов · Фильмотека{% endblock %}
+{% block content %}
+<div class="heading"><h1>Каталог фильмов</h1>{% if user.is_authenticated %}<a class="button" href="{% url 'film_add' %}">Добавить фильм</a>{% endif %}</div>
+<div class="cards">
+  {% for film in object_list %}
+  <article class="card">
+    <a class="poster" href="{{ film.get_absolute_url }}"><img src="{% url 'poster' film.slug %}" alt="Постер фильма «{{ film.title }}»" loading="lazy"></a>
+    <div class="card-body">
+      <p class="muted">{{ film.year }} · {{ film.genre }}</p>
+      <h2><a href="{{ film.get_absolute_url }}">{{ film.title }}</a></h2>
+      {% include 'catalog/status.html' %}
+    </div>
+  </article>
+  {% empty %}<p>В каталоге пока нет фильмов.</p>{% endfor %}
+</div>
+{% include 'catalog/pages.html' %}
+{% endblock %}

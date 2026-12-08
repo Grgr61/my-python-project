@@ -1,0 +1,15 @@
+{% extends 'catalog/base.html' %}
+{% block title %}Журнал выдачи · Фильмотека{% endblock %}
+{% block content %}
+<div class="heading"><h1>Журнал выдачи</h1><a class="button" href="{% url 'loan_add' %}">Оформить выдачу</a></div>
+<div class="table-wrap"><table>
+<thead><tr><th>Фильм</th><th>Клиент</th><th>Библиотекарь</th><th>Выдан</th><th>Срок возврата</th><th>Возврат</th></tr></thead>
+<tbody>{% for loan in object_list %}
+<tr><td><a href="{{ loan.film.get_absolute_url }}">{{ loan.film.title }}</a></td><td>{{ loan.client }}</td><td>{{ loan.librarian }}</td><td>{{ loan.issued_on|date:"d.m.Y" }}</td><td>{{ loan.due_on|date:"d.m.Y" }}</td><td>
+{% if loan.returned_on %}{{ loan.returned_on|date:"d.m.Y" }}{% else %}
+<form method="post" action="{% url 'loan_return' loan.pk %}">{% csrf_token %}<button class="button small">Принять возврат</button></form>
+{% endif %}</td></tr>
+{% empty %}<tr><td colspan="6">Журнал пока пуст.</td></tr>{% endfor %}</tbody>
+</table></div>
+{% include 'catalog/pages.html' %}
+{% endblock %}
